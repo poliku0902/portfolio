@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joshua — Figma to Website Freelancer (Philippines)</title>
+  <meta name="description" content="Joshua builds responsive small-business websites from Figma designs. HTML, CSS, JavaScript. Based in the Philippines, open for part-time remote work." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23FF7A00'/><text x='50' y='70' font-size='56' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>J</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#work">Skip to work</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#top" class="brand"><span class="brand-mark">J</span> Joshua</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="btn btn-small">Hire Me</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow"><span class="dot"></span> Open for part-time remote · Philippines (GMT+8)</p>
+        <h1>I turn Figma designs into fast, responsive websites.</h1>
+        <p class="lead">HTML, CSS, JavaScript — no bloated builders. Small-business sites, landing pages, and fixes, delivered in days with clean code you own.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-big">Hire Me</a>
+          <a href="#work" class="btn btn-ghost">See Work</a>
+        </div>
+        <ul class="stack">
+          <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Figma</li><li>Git</li><li>Vercel</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="work" class="section">
+      <div class="container">
+        <p class="eyebrow">Selected work</p>
+        <h2>Things I've shipped</h2>
+        <div class="projects">
+          <article class="project reveal">
+            <div class="project-visual teasip" aria-hidden="true"><span>TeaSip QC</span></div>
+            <div class="project-body">
+              <h3>TeaSip QC — Milk Tea Shop Website</h3>
+              <p class="muted">Live production site. Dark premium hero, real photos, menu + prices in PHP, and a working pre-order flow: the form copies the order and opens Messenger — no backend needed.</p>
+              <ul class="bullets">
+                <li>Responsive 375 / 768 / 1280px, 95+ speed habits</li>
+                <li>One-file config (<code>config.js</code>) for shop details</li>
+                <li>Sticky mobile order bar, reviews slider, form validation</li>
+              </ul>
+              <div class="links">
+                <a class="btn btn-small" href="https://teasip-qc.vercel.app" target="_blank" rel="noopener">Live Site</a>
+                <a class="link" href="https://github.com/poliku0902/teasip-qc" target="_blank" rel="noopener">Code →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project reveal">
+            <div class="project-visual quickbite" aria-hidden="true"><span>QuickBite</span></div>
+            <div class="project-body">
+              <h3>QuickBite — Food Delivery App UI</h3>
+              <p class="muted">10-screen mobile app design in Figma: login, register, home, menu, cart, orders, transactions, profile, settings. Orange system (#FF7A00), Inter, card components.</p>
+              <ul class="bullets">
+                <li>Design tokens + reusable card/tab components</li>
+                <li>Ready to build as HTML/CSS/JS on request</li>
+              </ul>
+              <div class="links">
+                <a class="btn btn-small" href="https://www.figma.com/design/QeuTpMKkyHdWyr0pcTkxgf/quickbite" target="_blank" rel="noopener">Figma File</a>
+                <a class="link" href="https://github.com/poliku0902" target="_blank" rel="noopener">GitHub →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section section-alt">
+      <div class="container">
+        <p class="eyebrow">Services</p>
+        <h2>What I can do for you</h2>
+        <div class="cards">
+          <div class="card reveal"><h3>Figma → Landing Page</h3><p>Your design, pixel-faithful, responsive, deployed to your domain. 3–5 days.</p></div>
+          <div class="card reveal"><h3>Small Business Site</h3><p>Menu, prices, Messenger ordering, GCash note — everything a PH shop needs to take orders.</p></div>
+          <div class="card reveal"><h3>Fixes & Speed</h3><p>Broken mobile layout, slow images, small features. Fixed fast, explained plainly.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container narrow">
+        <p class="eyebrow">About</p>
+        <h2>Hi, I'm Joshua.</h2>
+        <p>I'm a front-end freelancer in the Philippines working 2–4 hours a day alongside life. I keep projects small and honest: fixed scope, fixed timeline, code you own, no monthly lock-in. My day stack is Figma, plain HTML/CSS/JS, Git and Vercel — boring on purpose, because boring loads fast and never breaks.</p>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-alt">
+      <div class="container narrow contact">
+        <p class="eyebrow">Contact</p>
+        <h2>Have a project? Let's talk.</h2>
+        <p class="muted">Fastest reply by email. Tell me what you sell and what you need the site to do.</p>
+        <div class="hero-actions">
+          <a class="btn btn-big" href="mailto:ppoliku11@gmail.com?subject=Website%20project">ppoliku11@gmail.com</a>
+          <button class="btn btn-ghost" id="copyEmail">Copy Email</button>
+        </div>
+        <p class="links-row">
+          <a href="https://github.com/poliku0902" target="_blank" rel="noopener">GitHub</a> ·
+          <a href="https://www.figma.com/design/QeuTpMKkyHdWyr0pcTkxgf/quickbite" target="_blank" rel="noopener">Figma</a> ·
+          Philippines
+        </p>
+        <p class="form-success" id="copied" role="status" hidden>Email copied!</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <p>© <span id="year">2026</span> Joshua · Built with HTML, CSS, JS</p>
+      <p><a href="#top">Back to top ↑</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -32,7 +32,6 @@
   --radius: 16px;
   --radius-lg: 24px;
   --max: 1120px;
-  --max-narrow: 720px;
   --gutter: 24px;
 
   /* Depth */
@@ -170,7 +169,6 @@ code {
   margin: 0 auto;
   padding: 0 var(--gutter);
 }
-.container.narrow { max-width: var(--max-narrow); }
 
 .section { padding: 88px 0; }
 .section-alt {
@@ -180,7 +178,6 @@ code {
 }
 
 .section-head { max-width: 640px; margin-bottom: 44px; }
-.section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
 
 /* ---------- Type scale ---------- */
 
@@ -223,7 +220,6 @@ h4 { font-size: 1rem; font-weight: 700; }
   max-width: 54ch;
 }
 
-.muted { color: var(--muted); }
 
 /* Serif italic accent — echoes the TeaSip hero treatment */
 .accent-em {

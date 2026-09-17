@@ -10,6 +10,29 @@
   var root = document.documentElement;
   var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /**
+   * Runs `update` on scroll (at most once per frame), on resize, and once now.
+   *
+   * Scroll fires far more often than once per frame, and every update here
+   * reads layout — so an unthrottled listener means several forced reflows per
+   * frame while scrolling.
+   */
+  function onScrollFrame(update) {
+    var ticking = false;
+
+    window.addEventListener("scroll", function () {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        ticking = false;
+        update();
+      });
+    }, { passive: true });
+
+    window.addEventListener("resize", update);
+    update();
+  }
+
   /* ---------- Mobile navigation ---------- */
 
   var toggle = document.querySelector(".nav-toggle");
@@ -86,9 +109,8 @@
 
   var progressBar = document.getElementById("progressBar");
   var toTop = document.getElementById("toTop");
-  var ticking = false;
 
-  function onScroll() {
+  function updateScrollIndicators() {
     var y = window.scrollY || window.pageYOffset;
     var max = document.documentElement.scrollHeight - window.innerHeight;
 
@@ -98,17 +120,9 @@
     if (toTop) {
       toTop.classList.toggle("show", y > 600);
     }
-    ticking = false;
   }
 
-  window.addEventListener("scroll", function () {
-    if (!ticking) {
-      ticking = true;
-      window.requestAnimationFrame(onScroll);
-    }
-  }, { passive: true });
-
-  onScroll();
+  onScrollFrame(updateScrollIndicators);
 
   if (toTop) {
     toTop.addEventListener("click", function () {
@@ -124,9 +138,7 @@
     .filter(Boolean);
 
   if (sections.length) {
-    var spyTicking = false;
-
-    function updateSpy() {
+    function updateActiveNavLink() {
       var offset = window.innerHeight * 0.3;
       var current = null;
 
@@ -145,17 +157,9 @@
         if (isActive) a.setAttribute("aria-current", "true");
         else a.removeAttribute("aria-current");
       });
-      spyTicking = false;
     }
 
-    window.addEventListener("scroll", function () {
-      if (!spyTicking) {
-        spyTicking = true;
-        window.requestAnimationFrame(updateSpy);
-      }
-    }, { passive: true });
-
-    updateSpy();
+    onScrollFrame(updateActiveNavLink);
   }
 
   /* ---------- Copy email (works on file:// too) ---------- */

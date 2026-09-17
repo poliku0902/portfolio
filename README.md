@@ -23,7 +23,7 @@ The theme follows the system preference by default and remembers whatever you pi
 `localStorage`. The toggle sits in the header at every breakpoint, next to the hamburger on
 mobile, so you never have to open the menu to reach it.
 
-Sections in order: hero, stats, work (three projects), skills, process, about, contact, footer.
+Sections in order: hero, stats, work (four projects), skills, process, about, contact, footer.
 
 ## Testing
 
@@ -58,6 +58,13 @@ built. Code is private, local repo at `../Agrisense`. Screenshot: `images/agrise
 
 **TeaSip QC** - live at https://teasip-qc.vercel.app. Screenshot: `images/teasip-hero.png`.
 
+**AURA One** - live at https://product-configurator-joshuwa1.vercel.app, source at
+https://github.com/poliku0902/product-configurator (private for now). An interactive 3D
+configurator built with React and react-three-fiber. The card uses `images/aura-one-demo.gif`,
+a ten-second screen recording of the real thing rather than a static screenshot. It's 1.6 MB,
+which is the heaviest asset on the page by some margin — it's lazy-loaded, but if that bothers
+you, swap in a still from the GIF and keep the animation on the live demo only.
+
 **QuickBite** - https://www.figma.com/design/QeuTpMKkyHdWyr0pcTkxgf/quickbite. There was no
 screenshot for this one, so the card uses a hand-built inline SVG mockup of the home, cart and
 tracking screens in the real `#FF7A00` design system. Swap it for real exports when they exist.
@@ -70,17 +77,23 @@ tracking screens in the real `#FF7A00` design system. Swap it for real exports w
 | `teasip-hero.png` | `<picture>` fallback | 1280x800, 521 KB, kept as the original |
 | `teasip-hero.webp` | hero + TeaSip card | 1280x800, 45 KB |
 | `teasip-hero-960.webp` | smaller srcset candidate | 960x600, 31 KB |
+| `aura-one-demo.gif` | AURA One card | 480x270, 1.6 MB, lazy-loaded |
 | `og.jpg` | social share preview | 1200x630, 81 KB |
 
 The WebP versions cut the TeaSip hero from 521 KB to 45 KB, about 91% smaller. The original PNG
 is untouched and still serves as the fallback for browsers without WebP.
+
+`aura-one-demo.gif` is the exception to everything above: a GIF can't be compressed the way a
+still can, and it's larger than every other asset combined. It's regenerated from the live site
+with `npm run gif` in the `product-configurator` repo, where the script lives.
 
 ## Things to do
 
 **GitHub links.** The repos stay private until the portfolio is stronger, so all the GitHub
 links are currently removed from the site. When they go public, add
 https://github.com/poliku0902 back to the TeaSip card (as "Code"), the QuickBite card, and the
-contact links row.
+contact links row. The AURA One card has a "Code private for now" note in the same slot, which
+should become a link to https://github.com/poliku0902/product-configurator.
 
 **The CV.** The hero's "Download CV" button points at `cv.pdf` in this folder, which doesn't
 exist yet. Until the file is there with that exact name, the button 404s.

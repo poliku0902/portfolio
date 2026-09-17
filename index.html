@@ -15,10 +15,10 @@
     })();
   </script>
   <title>Joshua — 4th-Year IT Student & Web Developer (Philippines)</title>
-  <meta name="description" content="I'm a 4th-year IT student at Don Honorio Ventura State University seeking OJT/internship. I build fast, responsive websites (HTML, CSS, JavaScript, Figma) and an offline Android ML capstone. Open for freelance builds too." />
+  <meta name="description" content="I'm a 4th-year IT student at Don Honorio Ventura State University seeking OJT/internship. I build fast, responsive websites (HTML, CSS, JavaScript, Figma), an offline Android ML capstone, and 3D interfaces with Three.js. Open for freelance builds too." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Joshua — 4th-Year IT Student & Web Developer" />
-  <meta property="og:description" content="4th-year IT student seeking OJT/internship. I build fast, responsive websites and an offline Android ML capstone. Open for freelance builds too." />
+  <meta property="og:description" content="4th-year IT student seeking OJT/internship. I build fast, responsive websites, an offline Android ML capstone, and 3D interfaces with Three.js. Open for freelance builds too." />
   <meta property="og:url" content="https://portfolio-delta-blond-95.vercel.app" />
   <meta property="og:image" content="https://portfolio-delta-blond-95.vercel.app/images/og.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -118,7 +118,7 @@
         <div class="stats-grid">
           <div class="stat"><b>1</b><span>Live client site</span></div>
           <div class="stat"><b>5</b><span>Leaf diseases classified</span></div>
-          <div class="stat"><b>3</b><span>Projects shipped</span></div>
+          <div class="stat"><b>4</b><span>Projects shipped</span></div>
           <div class="stat"><b>10</b><span>App screens designed</span></div>
         </div>
       </div>
@@ -131,8 +131,9 @@
           <p class="eyebrow">Selected work</p>
           <h2>Things I've built</h2>
           <p class="h2-sub">
-            Three projects, three different problems — an offline ML app for farmers, a live storefront
-            for a local business, and a ten-screen product design.
+            Four projects, four different problems — an offline ML app for farmers, a live storefront
+            for a local business, a ten-screen product design, and a 3D configurator I built to teach
+            myself graphics programming.
           </p>
         </div>
 
@@ -168,6 +169,39 @@
               <div class="project-links">
                 <a class="btn btn-small" href="mailto:ppoliku11@gmail.com?subject=AgriSense%20capstone">Ask me about it</a>
                 <span class="project-note">Code private · demo on request</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- AURA One -->
+          <article class="project reveal">
+            <div class="project-visual aura">
+              <img src="images/aura-one-demo.gif" width="480" height="270" loading="lazy" decoding="async"
+                   alt="The AURA One configurator in use — the headphones turning between camera views while the ear cup colour changes from cognac to citrus and the finish switches to brushed metal." />
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="tag">Personal</span>
+                <span class="sep">/</span><span>Solo build</span>
+                <span class="sep">/</span><span>WebGL</span>
+              </div>
+              <h3>AURA One — 3D Product Configurator</h3>
+              <p class="project-desc">
+                A browser configurator for a pair of headphones that don't exist. Pick a colour and a finish
+                for each part, move the camera between preset views, and drag the key light around — all in
+                real time, no plugin and no server.
+              </p>
+              <ul class="project-outcomes">
+                <li><strong>Changing a colour doesn't re-render anything.</strong> Materials are mutated directly through a store subscription, so a colour change costs one GPU update instead of sixty React renders.</li>
+                <li><strong>Nothing draws unless something changes.</strong> The scene runs in a demand-driven loop, so an idle page renders zero frames.</li>
+                <li><strong>The model and its textures are generated in code.</strong> The <code>.glb</code> exports with five separately named materials, and the normal and roughness maps are synthesised from noise.</li>
+              </ul>
+              <ul class="chips" aria-label="Technologies used">
+                <li>React</li><li>Three.js</li><li>react-three-fiber</li><li>TypeScript</li><li>Tailwind</li><li>Vercel</li>
+              </ul>
+              <div class="project-links">
+                <a class="btn btn-primary btn-small" href="https://product-configurator-joshuwa1.vercel.app" target="_blank" rel="noopener">Try it live <span class="arrow" aria-hidden="true">→</span></a>
+                <span class="project-note">Code private for now</span>
               </div>
             </div>
           </article>
@@ -449,7 +483,7 @@
             <h3>Front-End</h3>
             <p>Figma designs turned into fast, responsive pages — proven on a live client site, not just coursework.</p>
             <ul class="skill-tags">
-              <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Responsive layout</li><li>Vercel</li>
+              <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>React</li><li>Three.js</li><li>Responsive layout</li><li>Vercel</li>
             </ul>
           </div>
 

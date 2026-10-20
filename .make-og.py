@@ -89,7 +89,7 @@ draw.text((80, ty + 44), "Don Honorio Ventura State University  ·  Candaba, Pam
 
 # --- right: browser card with the live storefront -----------------------------
 bw, bh = 470, 294
-shot = Image.open("images/teasip-hero.png").convert("RGB")
+shot = Image.open("images/cloud-nine-hero.png").convert("RGB")
 scale = bw / shot.width
 shot = shot.resize((bw, int(shot.height * scale)), Image.LANCZOS)
 shot = shot.crop((0, 0, bw, bh))
@@ -102,7 +102,7 @@ for i, col in enumerate([(231, 221, 208)] * 3):
     cx = 18 + i * 15
     cd.ellipse([cx - 4, 11, cx + 4, 19], fill=col)
 cd.rounded_rectangle([70, 8, 300, 23], radius=7, fill=(244, 239, 230))
-cd.text((80, 15), "teasip-qc.vercel.app", font=ImageFont.truetype(F + "consola.ttf", 11),
+cd.text((80, 15), "cloud-nine-milk-tea.vercel.app", font=ImageFont.truetype(F + "consola.ttf", 11),
         fill=MUTED, anchor="lm")
 card = rounded(card, 16)
 

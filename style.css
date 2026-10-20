@@ -651,9 +651,9 @@ h4 { font-size: 1rem; font-weight: 700; }
 }
 
 /* TeaSip — deep espresso gradient, browser screenshot */
-.project-visual.teasip { background: linear-gradient(160deg, #1a1210, #3b2a1e 62%, #6b4a2c); }
-.project-visual.teasip::before { background: radial-gradient(circle at 24% 78%, rgba(255, 138, 31, .2), transparent 58%); }
-.project-visual.teasip img {
+.project-visual.cloudnine { background: linear-gradient(160deg, #1a1210, #3b2a1e 62%, #6b4a2c); }
+.project-visual.cloudnine::before { background: radial-gradient(circle at 24% 78%, rgba(255, 138, 31, .2), transparent 58%); }
+.project-visual.cloudnine img {
   width: 100%;
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, .1);

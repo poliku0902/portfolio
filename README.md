@@ -56,7 +56,10 @@ with an on-device TensorFlow Lite model, built for farmers in Candaba. Java, Roo
 The app is finished and verified on-device; CNN training is still going as the dataset gets
 built. Code is private, local repo at `../Agrisense`. Screenshot: `images/agrisense-app.jpg`.
 
-**TeaSip QC** - live at https://teasip-qc.vercel.app. Screenshot: `images/teasip-hero.png`.
+**Cloud Nine Milk Tea** - live at https://cloud-nine-milk-tea.vercel.app. A React + Vite +
+Tailwind storefront for a boba shop: twenty drinks, live size/sugar/ice/topping pricing, a working
+cart and a friendly order confirmation, all without a backend. Screenshot:
+`images/cloud-nine-hero.png`.
 
 **AURA One** - live at https://product-configurator-joshuwa1.vercel.app, source at
 https://github.com/poliku0902/product-configurator (private for now). An interactive 3D
@@ -74,14 +77,14 @@ tracking screens in the real `#FF7A00` design system. Swap it for real exports w
 | File | Used for | Notes |
 | --- | --- | --- |
 | `agrisense-app.jpg` | hero collage + AgriSense card | 720x1612, 80 KB |
-| `teasip-hero.png` | `<picture>` fallback | 1280x800, 521 KB, kept as the original |
-| `teasip-hero.webp` | hero + TeaSip card | 1280x800, 45 KB |
-| `teasip-hero-960.webp` | smaller srcset candidate | 960x600, 31 KB |
+| `cloud-nine-hero.png` | `<picture>` fallback | 1280x800, 307 KB, kept as the original |
+| `cloud-nine-hero.webp` | hero + Cloud Nine card | 1280x800, 44 KB |
+| `cloud-nine-hero-960.webp` | smaller srcset candidate | 960x600, 28 KB |
 | `aura-one-demo.gif` | AURA One card | 480x270, 1.6 MB, lazy-loaded |
 | `og.jpg` | social share preview | 1200x630, 81 KB |
 
-The WebP versions cut the TeaSip hero from 521 KB to 45 KB, about 91% smaller. The original PNG
-is untouched and still serves as the fallback for browsers without WebP.
+The WebP versions cut the Cloud Nine hero from 307 KB to 44 KB, about 86% smaller. The original
+PNG is untouched and still serves as the fallback for browsers without WebP.
 
 `aura-one-demo.gif` is the exception to everything above: a GIF can't be compressed the way a
 still can, and it's larger than every other asset combined. It's regenerated from the live site
@@ -91,7 +94,7 @@ with `npm run gif` in the `product-configurator` repo, where the script lives.
 
 **GitHub links.** The repos stay private until the portfolio is stronger, so all the GitHub
 links are currently removed from the site. When they go public, add
-https://github.com/poliku0902 back to the TeaSip card (as "Code"), the QuickBite card, and the
+https://github.com/poliku0902 back to the Cloud Nine card (as "Code"), the QuickBite card, and the
 contact links row. The AURA One card has a "Code private for now" note in the same slot, which
 should become a link to https://github.com/poliku0902/product-configurator.
 

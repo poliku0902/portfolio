@@ -16,6 +16,7 @@ export interface ProjectHighlight {
 export interface ProjectMedia {
   kind: 'browser-picture' | 'phone' | 'video-gif' | 'quickbite-svg';
   src?: string;
+  staticSrc?: string;
   webpSrcSet?: string;
   webpSizes?: string;
   fullSrc?: string;
@@ -157,22 +158,30 @@ export const PROJECTS: readonly ProjectItem[] = [
     title: 'AURA One',
     subtitle: '3D Product Configurator',
     description:
-      'An interactive browser configurator for a fictional pair of flagship headphones. Customise colour and finish per part, switch preset camera angles, and drag the key light in real time — no plugin, no server.',
+      'An interactive 3D studio headphone configurator built with React 19, TypeScript, react-three-fiber, and Three.js. Pairs procedural PBR finishes and studio lighting rigs with a minimalist monochrome-first workspace — dark/light themes, shareable URL builds, and undo/redo.',
     highlights: [
       {
         lead: 'Zero re-renders on colour change.',
-        body: 'Materials mutate directly through a Zustand subscription, costing a single GPU update instead of React tree renders.',
+        body: 'Materials mutate directly on the GPU via a Zustand subscription, while a demand-driven frame loop keeps idle renders at zero.',
       },
       {
-        lead: 'Demand-driven frame loop.',
-        body: 'The WebGL canvas only renders when the camera, lighting, or finish changes, keeping idle GPU usage at zero.',
+        lead: 'Focused studio workspace.',
+        body: 'Content-hugging Materials & Lighting tabs with live per-zone palette dots, an interactive hemisphere key-light dial, bottom-centred camera presets, and an expandable price breakdown.',
       },
       {
-        lead: 'Procedural assets in code.',
-        body: 'The .glb exports five named materials paired with noise-synthesised normal and roughness maps.',
+        lead: 'Procedural assets & 30 automated WebGL checks.',
+        body: 'Synthesised normal/roughness PBR maps, responsive mobile/tablet bottom dock, and Playwright WebGL verification across desktop and mobile.',
       },
     ],
-    stack: ['React', 'Three.js', 'react-three-fiber', 'TypeScript', 'Tailwind CSS', 'Vercel'],
+    stack: [
+      'React',
+      'TypeScript',
+      'Three.js',
+      'react-three-fiber',
+      'Zustand',
+      'Tailwind CSS',
+      'Vercel',
+    ],
     primaryLink: {
       label: 'Try it live',
       href: 'https://product-configurator-joshuwa1.vercel.app',
@@ -182,11 +191,12 @@ export const PROJECTS: readonly ProjectItem[] = [
     media: {
       kind: 'video-gif',
       src: '/images/aura-one-demo.gif',
-      fullSrc: '/images/aura-one-demo.gif',
-      width: 480,
-      height: 270,
-      alt: 'AURA One 3D configurator demo — headphones orbiting between camera views while ear-cup colour and brushed metal finishes update live.',
-      caption: 'AURA One — Interactive 3D configurator',
+      staticSrc: '/images/aura-one-desktop.webp',
+      fullSrc: '/images/aura-one-desktop.webp',
+      width: 640,
+      height: 360,
+      alt: 'AURA One 3D studio headphone configurator showing the monochrome Materials and Lighting workspace, live colour swatches, surface finish cards, and bottom camera view dock.',
+      caption: 'AURA One — Interactive 3D studio headphone configurator',
       browserUrl: 'product-configurator-joshuwa1.vercel.app',
       zoomable: true,
     },
@@ -198,24 +208,24 @@ export const PROJECTS: readonly ProjectItem[] = [
     role: 'Front-End',
     domain: 'Live Site',
     title: 'Cloud Nine',
-    subtitle: 'Milk Tea Brand Landing Page',
+    subtitle: 'Milk Tea Landing Page',
     description:
-      'A pure front-end landing page for a local boba brand — crafted photography, curated drink menu showcase, brand story, and store info with zero backend or unnecessary complexity.',
+      'A minimalist editorial landing page for a small-batch neighborhood tea bar in Portland — built purely on the front end around generous whitespace, warm paper and espresso tones, and zero backend or storefront clutter.',
     highlights: [
       {
-        lead: 'Pure static showcase.',
-        body: 'Built as a focused, fast-loading landing page with curated menu browsing and shop details — no server, API, or bloated checkout flow.',
+        lead: 'Pure front-end showcase.',
+        body: 'Four-pour signature gallery, filterable 20-drink menu with house bar notes, and walk-in hours — no server, API, or ordering flow.',
       },
       {
-        lead: 'Clean, modular data layer.',
-        body: 'Shop details, hours, and menu items live in typed TypeScript data modules so content updates never touch UI components.',
+        lead: 'Bespoke interactive craft.',
+        body: 'Includes an interactive SVG cup-layer anatomy diagram, an architectural neighborhood street map, and reduced-motion-aware scroll choreography.',
       },
       {
-        lead: 'Responsive & accessible.',
-        body: 'Semantic landmarks, keyboard-friendly navigation, crisp contrast, and verified across mobile, tablet, and desktop breakpoints.',
+        lead: 'Typed, accessible & self-hosted.',
+        body: 'Strict TypeScript data modules, self-hosted Cormorant Garamond and DM Sans typography, and WCAG AA+ keyboard navigation across all viewports.',
       },
     ],
-    stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Vercel'],
+    stack: ['TypeScript', 'React', 'Vite', 'Tailwind CSS', 'Motion', 'Vercel'],
     primaryLink: {
       label: 'Visit live site',
       href: 'https://cloud-nine-milk-tea.vercel.app',
@@ -229,8 +239,8 @@ export const PROJECTS: readonly ProjectItem[] = [
       fullSrc: '/images/cloud-nine-hero.webp',
       width: 1280,
       height: 800,
-      alt: 'Cloud Nine Milk Tea landing page hero with brand typography and iced boba photography.',
-      caption: 'Cloud Nine Milk Tea — Live landing page',
+      alt: "Cloud Nine Milk Tea editorial landing page — 'Whole-leaf tea, steeped slow & shaken to order.' beside a framed matcha pour photograph.",
+      caption: 'Cloud Nine Milk Tea — Minimalist front-end landing page',
       browserUrl: 'cloud-nine-milk-tea.vercel.app',
       zoomable: true,
     },

@@ -98,8 +98,8 @@ export function Hero({ onOpenImage }: HeroProps) {
                 onClick={() =>
                   onOpenImage({
                     src: '/images/cloud-nine-hero.webp',
-                    alt: 'Cloud Nine Milk Tea landing page hero with brand typography and iced boba photography.',
-                    caption: 'Cloud Nine Milk Tea — Live front-end landing page',
+                    alt: "Cloud Nine Milk Tea editorial landing page — 'Whole-leaf tea, steeped slow & shaken to order.' beside a framed matcha pour photograph.",
+                    caption: 'Cloud Nine Milk Tea — Minimalist front-end landing page',
                   })
                 }
                 aria-label="Enlarge Cloud Nine Milk Tea preview"
@@ -131,7 +131,7 @@ export function Hero({ onOpenImage }: HeroProps) {
                       width={1280}
                       height={800}
                       fetchPriority="high"
-                      alt="Cloud Nine Milk Tea landing page hero with brand typography and iced boba photography."
+                      alt="Cloud Nine Milk Tea editorial landing page — 'Whole-leaf tea, steeped slow & shaken to order.' beside a framed matcha pour photograph."
                       className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
                     />
                   </picture>

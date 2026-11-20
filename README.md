@@ -25,8 +25,8 @@ Personal portfolio rebuilt with **React 19, TypeScript (strict), Vite, and Tailw
 ## Featured Projects
 
 - **AgriSense** — Offline Android sweet potato leaf-disease detection capstone using on-device TensorFlow Lite CNN, Room, and WorkManager.
-- **AURA One** — Interactive 3D headphone configurator built with React, Three.js, react-three-fiber, and TypeScript. Live at https://product-configurator-joshuwa1.vercel.app.
-- **Cloud Nine Milk Tea** — Pure front-end landing page and menu showcase (React + TypeScript + Vite + Tailwind CSS, no backend). Live at https://cloud-nine-milk-tea.vercel.app.
+- **AURA One** — Interactive 3D studio headphone configurator built with React 19, TypeScript, react-three-fiber, Three.js, Zustand, and Tailwind CSS v4 (animated `demo.gif` with static `aura-one-desktop.webp` fallback for reduced motion and lightbox zoom). Live at https://product-configurator-joshuwa1.vercel.app.
+- **Cloud Nine Milk Tea** — Minimalist editorial front-end landing page for a neighborhood tea bar (TypeScript + React 19 + Vite + Tailwind CSS v4 + Motion, no backend). Live at https://cloud-nine-milk-tea.vercel.app.
 - **QuickBite** — Ten-screen food delivery app UI system designed in Figma.
 
 ## Local Development

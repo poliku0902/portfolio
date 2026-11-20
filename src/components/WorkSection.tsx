@@ -1,4 +1,5 @@
 import { ArrowUpRight, Expand } from 'lucide-react';
+import { useReducedMotion } from 'motion/react';
 import { PROJECTS, type ProjectItem } from '../data/portfolio';
 import type { LightboxImage } from './Hero';
 import { QuickBitePreview } from './QuickBitePreview';
@@ -15,6 +16,7 @@ function ProjectVisual({
   project: ProjectItem;
   onOpenImage: (image: LightboxImage) => void;
 }) {
+  const prefersReducedMotion = useReducedMotion();
   const { media } = project;
 
   const triggerZoom = () => {
@@ -63,15 +65,17 @@ function ProjectVisual({
   }
 
   if (media.kind === 'video-gif') {
+    const activeSrc = prefersReducedMotion && media.staticSrc ? media.staticSrc : media.src;
+    const isStatic = prefersReducedMotion && Boolean(media.staticSrc);
     return (
       <button
         type="button"
         onClick={triggerZoom}
-        aria-label={`Enlarge ${project.title} demo`}
-        className="group relative block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-[var(--border)] bg-[#0f0e0d] text-left transition-colors hover:border-[var(--border-strong)]"
+        aria-label={`Enlarge ${project.title} preview`}
+        className="group relative block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-[var(--border)] bg-[#0b0b0a] text-left transition-colors hover:border-[var(--border-strong)]"
       >
         {media.browserUrl && (
-          <div className="flex items-center justify-between border-b border-white/10 bg-[#171614] px-3.5 py-2">
+          <div className="flex items-center justify-between border-b border-white/10 bg-[#141312] px-3.5 py-2">
             <span className="flex items-center gap-1.5" aria-hidden="true">
               <span className="h-2 w-2 rounded-full bg-white/20" />
               <span className="h-2 w-2 rounded-full bg-white/20" />
@@ -81,11 +85,11 @@ function ProjectVisual({
             <span className="w-6" aria-hidden="true" />
           </div>
         )}
-        <div className="aspect-[16/10] w-full overflow-hidden">
+        <div className={`${isStatic ? 'aspect-[16/10]' : 'aspect-video'} w-full overflow-hidden`}>
           <img
-            src={media.src}
-            width={media.width}
-            height={media.height}
+            src={activeSrc}
+            width={isStatic ? 1280 : media.width}
+            height={isStatic ? 800 : media.height}
             loading="lazy"
             decoding="async"
             alt={media.alt}

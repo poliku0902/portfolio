@@ -5,6 +5,10 @@ node_modules/
 dist/
 dist-ssr/
 
+# Local verification screenshots
+.shots/
+tmp-shots/
+
 # Local env & caches
 .env
 .env.*

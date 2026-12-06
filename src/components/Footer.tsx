@@ -1,17 +1,24 @@
 import { useEffect, useState } from 'react';
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { SITE } from '../data/portfolio';
+import { GitHubIcon } from './Icons';
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const liveHost = SITE.liveUrl.replace(/^https?:\/\//, '');
 
   return (
     <footer className="border-t border-[var(--border)] py-8">
       <div className="mx-auto flex max-w-[1080px] flex-col items-start justify-between gap-4 px-5 sm:flex-row sm:items-center sm:px-8">
         <p className="text-[13px] text-[var(--ink-muted)]">
-          © {year} {SITE.name} · 4th-year IT Student · Built with React, TypeScript &amp; Tailwind
-          CSS
+          © {year} {SITE.name} ·{' '}
+          <a
+            href={SITE.liveUrl}
+            className="text-[var(--ink-secondary)] no-underline transition-colors hover:text-[var(--ink)]"
+          >
+            {liveHost}
+          </a>
         </p>
 
         <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-5 text-[13px]">
@@ -32,6 +39,24 @@ export function Footer() {
             className="text-[var(--ink-muted)] no-underline transition-colors hover:text-[var(--ink)]"
           >
             About
+          </a>
+          <a
+            href={SITE.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-[var(--ink-muted)] no-underline transition-colors hover:text-[var(--ink)]"
+          >
+            <GitHubIcon className="h-3.5 w-3.5" />
+            <span>GitHub</span>
+          </a>
+          <a
+            href={SITE.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-[var(--ink-muted)] no-underline transition-colors hover:text-[var(--ink)]"
+          >
+            <span>Source</span>
+            <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
           </a>
           <a
             href="#top"

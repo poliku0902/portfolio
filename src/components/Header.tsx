@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { Menu, Moon, Sun, X } from 'lucide-react';
+import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
 import { NAV_ITEMS, SITE } from '../data/portfolio';
 import { useScrollSpy } from '../hooks/useScrollSpy';
 import type { Theme } from '../hooks/useTheme';
+import { GitHubIcon } from './Icons';
 
 interface HeaderProps {
   theme: Theme;
@@ -36,10 +37,46 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
   useEffect(() => {
     if (!menuOpen) return;
 
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const focusTimer = window.setTimeout(() => {
+      const firstLink = drawerRef.current?.querySelector<HTMLElement>('a, button');
+      firstLink?.focus();
+    }, 30);
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setMenuOpen(false);
         menuButtonRef.current?.focus();
+        return;
+      }
+
+      if (event.key === 'Tab') {
+        const drawerFocusables = Array.from(
+          drawerRef.current?.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+          ) ?? [],
+        );
+        const focusables = menuButtonRef.current
+          ? [menuButtonRef.current, ...drawerFocusables]
+          : drawerFocusables;
+        if (focusables.length === 0) return;
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement as HTMLElement | null;
+
+        if (!active || !focusables.includes(active)) {
+          event.preventDefault();
+          first?.focus();
+        } else if (event.shiftKey && active === first) {
+          event.preventDefault();
+          last?.focus();
+        } else if (!event.shiftKey && active === last) {
+          event.preventDefault();
+          first?.focus();
+        }
       }
     };
 
@@ -63,6 +100,8 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
     window.addEventListener('resize', onResize);
 
     return () => {
+      window.clearTimeout(focusTimer);
+      document.body.style.overflow = prevOverflow;
       document.removeEventListener('keydown', onKeyDown);
       document.removeEventListener('mousedown', onPointerDown);
       window.removeEventListener('resize', onResize);
@@ -74,7 +113,7 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
   return (
     <header
       className={`sticky top-0 z-40 transition-colors duration-200 ${
-        scrolled
+        scrolled || menuOpen
           ? 'bg-[var(--header-bg)] backdrop-blur-md border-b border-[var(--border)]'
           : 'bg-transparent border-b border-transparent'
       }`}
@@ -91,14 +130,14 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
             J
           </span>
           <span className="flex items-baseline gap-2">
-            <span className="text-[15px] font-medium tracking-[-0.015em]">{SITE.name}</span>
-            <span className="hidden font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)] sm:inline">
+            <span className="text-[15px] font-medium tracking-[-0.015em]">{SITE.shortName}</span>
+            <span className="hidden font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)] lg:inline">
               {SITE.role}
             </span>
           </span>
         </a>
 
-        <div className="flex items-center gap-1 sm:gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <nav aria-label="Main navigation" className="hidden items-center gap-1 md:flex">
             {NAV_ITEMS.map((item) => {
               const isActive = activeId === item.id;
@@ -137,6 +176,17 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
               );
             })}
           </nav>
+
+          <a
+            href={SITE.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub profile (poliku0902)"
+            title="GitHub — poliku0902"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)]"
+          >
+            <GitHubIcon className="h-4 w-4" />
+          </a>
 
           <button
             type="button"
@@ -214,6 +264,20 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
                   </a>
                 );
               })}
+
+              <a
+                href={SITE.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMenuOpen(false)}
+                className="mt-1 flex items-center justify-between rounded-lg border-t border-[var(--border)] px-3 pt-3 pb-1.5 text-[14px] font-medium text-[var(--ink-secondary)] no-underline transition-colors hover:text-[var(--ink)]"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <GitHubIcon className="h-4 w-4" />
+                  <span>GitHub (@poliku0902)</span>
+                </span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
             </nav>
           </motion.div>
         )}

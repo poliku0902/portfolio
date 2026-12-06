@@ -2,6 +2,7 @@ import { ArrowUpRight, Expand } from 'lucide-react';
 import { useReducedMotion } from 'motion/react';
 import { PROJECTS, type ProjectItem } from '../data/portfolio';
 import type { LightboxImage } from './Hero';
+import { GitHubIcon } from './Icons';
 import { QuickBitePreview } from './QuickBitePreview';
 import { Reveal } from './Reveal';
 
@@ -20,9 +21,10 @@ function ProjectVisual({
   const { media } = project;
 
   const triggerZoom = () => {
-    if (!media.zoomable || !media.src) return;
+    const zoomSrc = media.fullSrc ?? media.src ?? media.staticSrc;
+    if (!media.zoomable || !zoomSrc) return;
     onOpenImage({
-      src: media.fullSrc ?? media.src,
+      src: zoomSrc,
       alt: media.alt,
       caption: media.caption,
     });
@@ -42,7 +44,7 @@ function ProjectVisual({
         type="button"
         onClick={triggerZoom}
         aria-label={`Enlarge ${project.title} screenshot`}
-        className="group relative flex aspect-[16/10] w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--stage-bg)] p-6 text-left transition-colors hover:border-[var(--border-strong)]"
+        className="group relative flex aspect-[16/10] w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--stage-bg)] p-5 text-left transition-colors hover:border-[var(--border-strong)]"
       >
         <div className="h-full max-h-[300px] overflow-hidden rounded-[22px] border-[5px] border-[#1c1a17] bg-[#1c1a17] shadow-[var(--shadow-float)] transition-transform duration-300 group-hover:scale-[1.02]">
           <img
@@ -64,9 +66,8 @@ function ProjectVisual({
     );
   }
 
-  if (media.kind === 'video-gif') {
-    const activeSrc = prefersReducedMotion && media.staticSrc ? media.staticSrc : media.src;
-    const isStatic = prefersReducedMotion && Boolean(media.staticSrc);
+  if (media.kind === 'video') {
+    const useStatic = Boolean(prefersReducedMotion && media.staticSrc);
     return (
       <button
         type="button"
@@ -75,8 +76,8 @@ function ProjectVisual({
         className="group relative block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-[var(--border)] bg-[#0b0b0a] text-left transition-colors hover:border-[var(--border-strong)]"
       >
         {media.browserUrl && (
-          <div className="flex items-center justify-between border-b border-white/10 bg-[#141312] px-3.5 py-2">
-            <span className="flex items-center gap-1.5" aria-hidden="true">
+          <div className="flex items-center justify-between gap-2.5 border-b border-white/10 bg-[#141312] px-3.5 py-2">
+            <span className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
               <span className="h-2 w-2 rounded-full bg-white/20" />
               <span className="h-2 w-2 rounded-full bg-white/20" />
               <span className="h-2 w-2 rounded-full bg-white/20" />
@@ -85,16 +86,34 @@ function ProjectVisual({
             <span className="w-6" aria-hidden="true" />
           </div>
         )}
-        <div className={`${isStatic ? 'aspect-[16/10]' : 'aspect-video'} w-full overflow-hidden`}>
-          <img
-            src={activeSrc}
-            width={isStatic ? 1280 : media.width}
-            height={isStatic ? 800 : media.height}
-            loading="lazy"
-            decoding="async"
-            alt={media.alt}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-          />
+        <div className={`${useStatic ? 'aspect-[16/10]' : 'aspect-video'} w-full overflow-hidden`}>
+          {useStatic ? (
+            <img
+              src={media.staticSrc}
+              width={1280}
+              height={800}
+              loading="lazy"
+              decoding="async"
+              alt={media.alt}
+              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+            />
+          ) : (
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              poster={media.posterSrc}
+              width={media.width}
+              height={media.height}
+              aria-label={media.alt}
+              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+            >
+              {media.webmSrc && <source src={media.webmSrc} type="video/webm" />}
+              {media.mp4Src && <source src={media.mp4Src} type="video/mp4" />}
+            </video>
+          )}
         </div>
         <span
           aria-hidden="true"
@@ -114,8 +133,8 @@ function ProjectVisual({
       className="group relative block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] text-left transition-colors hover:border-[var(--border-strong)]"
     >
       {media.browserUrl && (
-        <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--bg-subtle)] px-3.5 py-2">
-          <span className="flex items-center gap-1.5" aria-hidden="true">
+        <div className="flex items-center justify-between gap-2.5 border-b border-[var(--border)] bg-[var(--bg-subtle)] px-3.5 py-2">
+          <span className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
             <span className="h-2 w-2 rounded-full bg-[var(--border-strong)]" />
             <span className="h-2 w-2 rounded-full bg-[var(--border-strong)]" />
             <span className="h-2 w-2 rounded-full bg-[var(--border-strong)]" />
@@ -166,8 +185,8 @@ export function WorkSection({ onOpenImage }: WorkSectionProps) {
               </h2>
             </div>
             <p className="max-w-[44ch] text-[15px] leading-[1.65] text-[var(--ink-muted)]">
-              Four projects across four domains — an offline Android ML capstone, a real-time 3D
-              configurator, a pure front-end brand landing page, and a ten-screen mobile UI system.
+              Four projects across four domains — a real-time 3D configurator, a pure front-end
+              brand landing page, an offline Android ML capstone, and a ten-screen mobile UI system.
             </p>
           </div>
         </Reveal>
@@ -226,7 +245,7 @@ export function WorkSection({ onOpenImage }: WorkSectionProps) {
                     ))}
                   </ul>
 
-                  <div className="mt-7 flex flex-wrap items-center gap-4">
+                  <div className="mt-7 flex flex-wrap items-center gap-3">
                     {project.primaryLink && (
                       <a
                         href={project.primaryLink.href}
@@ -237,6 +256,21 @@ export function WorkSection({ onOpenImage }: WorkSectionProps) {
                         <span>{project.primaryLink.label}</span>
                         <ArrowUpRight
                           className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          aria-hidden="true"
+                        />
+                      </a>
+                    )}
+                    {project.sourceLink && (
+                      <a
+                        href={project.sourceLink.href}
+                        target={project.sourceLink.external ? '_blank' : undefined}
+                        rel={project.sourceLink.external ? 'noopener noreferrer' : undefined}
+                        className="group inline-flex h-10 items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-4.5 text-[13.5px] font-medium text-[var(--ink)] no-underline transition-colors hover:border-[var(--ink)]"
+                      >
+                        <GitHubIcon className="h-3.5 w-3.5 text-[var(--ink-secondary)]" />
+                        <span>{project.sourceLink.label}</span>
+                        <ArrowUpRight
+                          className="h-3.5 w-3.5 text-[var(--ink-muted)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                           aria-hidden="true"
                         />
                       </a>

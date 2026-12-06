@@ -1,11 +1,10 @@
-import { Code2, Database, Terminal } from 'lucide-react';
+import { Code2, Layers } from 'lucide-react';
 import { SKILL_GROUPS, type SkillGroup } from '../data/portfolio';
 import { Reveal } from './Reveal';
 
 const ICONS: Record<SkillGroup['id'], typeof Code2> = {
-  frontend: Code2,
-  backend: Database,
-  foundations: Terminal,
+  shipped: Code2,
+  foundation: Layers,
 };
 
 export function SkillsSection() {
@@ -22,14 +21,14 @@ export function SkillsSection() {
                 What I work with
               </h2>
             </div>
-            <p className="max-w-[40ch] text-[15px] leading-[1.65] text-[var(--ink-muted)]">
-              Everything listed here is something I&apos;ve actually shipped with on a project — not
-              a resume checklist.
+            <p className="max-w-[44ch] text-[15px] leading-[1.65] text-[var(--ink-muted)]">
+              Separated transparently between the frontend stack backing my live public repos and
+              my capstone and coursework foundations.
             </p>
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {SKILL_GROUPS.map((group, idx) => {
             const Icon = ICONS[group.id];
             return (

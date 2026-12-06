@@ -8,7 +8,11 @@ interface LightboxProps {
   onClose: () => void;
 }
 
+const FOCUSABLE_SELECTOR =
+  'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 export function Lightbox({ image, onClose }: LightboxProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
@@ -23,7 +27,35 @@ export function Lightbox({ image, onClose }: LightboxProps) {
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        event.preventDefault();
         onClose();
+        return;
+      }
+
+      if (event.key === 'Tab') {
+        const focusables = Array.from(
+          dialogRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR) ?? [],
+        );
+        if (focusables.length === 0) {
+          event.preventDefault();
+          return;
+        }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement as HTMLElement | null;
+
+        if (!active || !focusables.includes(active)) {
+          event.preventDefault();
+          first?.focus();
+        } else if (event.shiftKey) {
+          if (active === first) {
+            event.preventDefault();
+            last?.focus();
+          }
+        } else if (active === last) {
+          event.preventDefault();
+          first?.focus();
+        }
       }
     };
 
@@ -41,6 +73,7 @@ export function Lightbox({ image, onClose }: LightboxProps) {
     <AnimatePresence>
       {image && (
         <motion.div
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-label={image.caption ?? 'Enlarged project screenshot'}

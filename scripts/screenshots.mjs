@@ -21,9 +21,12 @@ const MIME = {
   '.jpeg': 'image/jpeg',
   '.webp': 'image/webp',
   '.gif': 'image/gif',
+  '.mp4': 'video/mp4',
+  '.webm': 'video/webm',
   '.woff2': 'font/woff2',
   '.woff': 'font/woff',
   '.json': 'application/json',
+  '.txt': 'text/plain; charset=utf-8',
 };
 
 function startServer() {
@@ -86,7 +89,10 @@ async function run() {
           errors.push(`[pageerror ${theme}/${width}] ${err.message}`);
         });
         page.on('requestfailed', (req) => {
-          errors.push(`[net ${theme}/${width}] ${req.url()} -> ${req.failure()?.errorText}`);
+          const errText = req.failure()?.errorText ?? '';
+          // Video byte-range aborts on fast navigation are expected in headless Chromium
+          if (errText.includes('ERR_ABORTED') && /\.(mp4|webm)$/i.test(req.url())) return;
+          errors.push(`[net ${theme}/${width}] ${req.url()} -> ${errText}`);
         });
 
         await page.addInitScript((t) => {
@@ -143,7 +149,7 @@ async function run() {
       }
     }
 
-    // Functional interaction verification (theme toggle persistence, lightbox Esc, mobile nav Esc, copy email)
+    // Functional interaction verification (theme toggle persistence, lightbox focus trap + Esc, copy email)
     const ctx = await browser.newContext({
       viewport: { width: 1280, height: 800 },
       colorScheme: 'light',
@@ -167,10 +173,19 @@ async function run() {
       errors.push(`[interaction] Theme did not persist across reload: ${afterReload}`);
     }
 
-    // Lightbox open + Escape close
-    await page.getByRole('button', { name: /Enlarge Cloud Nine/i }).first().click();
+    // Lightbox open + focus trap + Escape close
+    await page.getByRole('button', { name: /Enlarge AURA One/i }).first().click();
     const dialogVisible = await page.getByRole('dialog').isVisible();
     if (!dialogVisible) errors.push('[interaction] Lightbox did not open');
+    await page.waitForTimeout(80);
+    await page.keyboard.press('Tab');
+    const focusStayedInDialog = await page.evaluate(() => {
+      const dialog = document.querySelector('[role="dialog"]');
+      return Boolean(dialog && dialog.contains(document.activeElement));
+    });
+    if (!focusStayedInDialog) {
+      errors.push('[interaction] Lightbox focus trap failed on Tab');
+    }
     await page.keyboard.press('Escape');
     await page.waitForTimeout(260);
     const dialogAfterEsc = await page.getByRole('dialog').count();
@@ -185,13 +200,19 @@ async function run() {
     }
     await ctx.close();
 
-    // Mobile drawer Esc check
+    // Mobile drawer focus + Esc check
     const mCtx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const mPage = await mCtx.newPage();
     await mPage.goto(baseUrl, { waitUntil: 'networkidle' });
     await mPage.getByRole('button', { name: /Open menu/i }).click();
     const mNavVisible = await mPage.locator('#mobile-nav').isVisible();
     if (!mNavVisible) errors.push('[interaction] Mobile menu did not open');
+    await mPage.waitForTimeout(80);
+    const focusInsideDrawer = await mPage.evaluate(() => {
+      const drawer = document.querySelector('#mobile-nav');
+      return Boolean(drawer && drawer.contains(document.activeElement));
+    });
+    if (!focusInsideDrawer) errors.push('[interaction] Mobile drawer did not move focus on open');
     await mPage.keyboard.press('Escape');
     await mPage.waitForTimeout(250);
     const mNavCount = await mPage.locator('#mobile-nav').count();
@@ -205,8 +226,14 @@ async function run() {
     });
     const rmPage = await rmCtx.newPage();
     await rmPage.goto(baseUrl, { waitUntil: 'networkidle' });
-    const rmErrors = await rmPage.evaluate(() => document.querySelectorAll('section').length);
-    if (rmErrors < 5) errors.push('[reduced-motion] Unexpected section count');
+    const rmChecks = await rmPage.evaluate(() => ({
+      sections: document.querySelectorAll('section').length,
+      videos: document.querySelectorAll('video').length,
+    }));
+    if (rmChecks.sections < 5) errors.push('[reduced-motion] Unexpected section count');
+    if (rmChecks.videos !== 0) {
+      errors.push(`[reduced-motion] Expected 0 <video> elements, found ${rmChecks.videos}`);
+    }
     await rmCtx.close();
 
     if (errors.length > 0) {

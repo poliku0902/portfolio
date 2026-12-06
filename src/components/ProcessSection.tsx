@@ -12,12 +12,12 @@ export function ProcessSection() {
                 03 / How I work
               </p>
               <h2 className="mt-3 font-serif text-[clamp(2.1rem,4.2vw,3.15rem)] leading-[1.06] font-normal tracking-[-0.02em] text-[var(--ink)]">
-                Small scope, clean handoff
+                Clear scope, clean code
               </h2>
             </div>
-            <p className="max-w-[42ch] text-[15px] leading-[1.65] text-[var(--ink-muted)]">
-              The same four steps whether it&apos;s a freelance build or a team project — you always
-              know what you&apos;re getting and when.
+            <p className="max-w-[44ch] text-[15px] leading-[1.65] text-[var(--ink-muted)]">
+              How I approach frontend tasks and team projects — predictable communication, strict
+              types, and clean handoffs ready for review.
             </p>
           </div>
         </Reveal>

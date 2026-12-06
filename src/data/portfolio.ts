@@ -14,8 +14,11 @@ export interface ProjectHighlight {
 }
 
 export interface ProjectMedia {
-  kind: 'browser-picture' | 'phone' | 'video-gif' | 'quickbite-svg';
+  kind: 'browser-picture' | 'phone' | 'video' | 'quickbite-svg';
   src?: string;
+  mp4Src?: string;
+  webmSrc?: string;
+  posterSrc?: string;
   staticSrc?: string;
   webpSrcSet?: string;
   webpSizes?: string;
@@ -26,6 +29,12 @@ export interface ProjectMedia {
   caption?: string;
   browserUrl?: string;
   zoomable?: boolean;
+}
+
+export interface ProjectLink {
+  label: string;
+  href: string;
+  external?: boolean;
 }
 
 export interface ProjectItem {
@@ -39,17 +48,14 @@ export interface ProjectItem {
   description: string;
   highlights: readonly ProjectHighlight[];
   stack: readonly string[];
-  primaryLink?: {
-    label: string;
-    href: string;
-    external?: boolean;
-  };
+  primaryLink?: ProjectLink;
+  sourceLink?: ProjectLink;
   note?: string;
   media: ProjectMedia;
 }
 
 export interface SkillGroup {
-  id: 'frontend' | 'backend' | 'foundations';
+  id: 'shipped' | 'foundation';
   title: string;
   description: string;
   items: readonly string[];
@@ -68,14 +74,17 @@ export interface QuickFact {
 }
 
 export const SITE = {
-  name: 'Joshua',
-  role: 'Web Developer',
+  name: 'Joshua Romero Silvestre',
+  shortName: 'Joshua Silvestre',
+  role: 'Frontend & Web Developer',
   email: 'ppoliku11@gmail.com',
+  githubUrl: 'https://github.com/poliku0902',
+  repoUrl: 'https://github.com/poliku0902/portfolio',
   location: 'Candaba, Pampanga, Philippines',
   timezone: 'GMT+8',
-  availability: '4th-year IT student · Open for OJT',
+  availability: '4th-year BSIT · Open for 600-hour OJT',
   figmaUrl: 'https://www.figma.com/design/QeuTpMKkyHdWyr0pcTkxgf/quickbite',
-  liveUrl: 'https://portfolio-delta-blond-95.vercel.app',
+  liveUrl: 'https://joshua-silvestre.vercel.app',
 } as const;
 
 export const NAV_ITEMS: readonly NavItem[] = [
@@ -89,69 +98,27 @@ export const NAV_ITEMS: readonly NavItem[] = [
 export const HERO_STACK: readonly string[] = [
   'TypeScript',
   'React',
+  'Vite',
   'Tailwind CSS',
   'Three.js',
+  'Zustand',
   'Java / Android',
-  'PHP & MySQL',
-  'Python',
   'Figma',
-  'Git',
+  'Git & GitHub',
   'Vercel',
 ] as const;
 
 export const STATS: readonly StatItem[] = [
-  { value: '04', label: 'Projects shipped' },
+  { value: '04', label: 'Featured projects' },
   { value: '02', label: 'Live web builds' },
-  { value: '05', label: 'Leaf diseases classified' },
+  { value: '600h', label: 'Full-time OJT ready' },
   { value: '10', label: 'App screens designed' },
 ] as const;
 
 export const PROJECTS: readonly ProjectItem[] = [
   {
-    id: 'agrisense',
-    index: '01',
-    category: 'Capstone',
-    role: 'Team of 5',
-    domain: 'Android · ML',
-    title: 'AgriSense',
-    subtitle: 'Offline Leaf-Disease Detection',
-    description:
-      'Final-year capstone: an Android app that photographs a sweet potato leaf and classifies five diseases — including SPVD (camote kulot) — with an on-device TensorFlow Lite CNN for farmers in Candaba, Pampanga.',
-    highlights: [
-      {
-        lead: 'Fully offline by design.',
-        body: 'The TFLite model, disease reference guide, and scan history all ship inside the APK so field work never depends on signal.',
-      },
-      {
-        lead: 'Queued field reporting.',
-        body: 'Unrecognised leaves queue an email report to the Agriculture Office and dispatch automatically via WorkManager once back online.',
-      },
-      {
-        lead: 'Verified on physical hardware.',
-        body: 'App flow is built and tested on-device while the team continues expanding the dataset and refining CNN training.',
-      },
-    ],
-    stack: ['Java', 'Android', 'TensorFlow Lite', 'Room', 'WorkManager'],
-    primaryLink: {
-      label: 'Ask me about it',
-      href: 'mailto:ppoliku11@gmail.com?subject=AgriSense%20capstone',
-      external: false,
-    },
-    note: 'Code private · demo on request',
-    media: {
-      kind: 'phone',
-      src: '/images/agrisense-app.jpg',
-      fullSrc: '/images/agrisense-app.jpg',
-      width: 720,
-      height: 1612,
-      alt: "AgriSense Android app home screen showing a harvest hero, 'Scan a Leaf' card, and disease reference guide.",
-      caption: 'AgriSense — Android home screen',
-      zoomable: true,
-    },
-  },
-  {
     id: 'aura-one',
-    index: '02',
+    index: '01',
     category: 'Personal',
     role: 'Solo build',
     domain: 'WebGL · 3D',
@@ -187,10 +154,16 @@ export const PROJECTS: readonly ProjectItem[] = [
       href: 'https://product-configurator-joshuwa1.vercel.app',
       external: true,
     },
-    note: 'Code private for now',
+    sourceLink: {
+      label: 'Source code',
+      href: 'https://github.com/poliku0902/product-configurator',
+      external: true,
+    },
     media: {
-      kind: 'video-gif',
-      src: '/images/aura-one-demo.gif',
+      kind: 'video',
+      webmSrc: '/images/aura-one-demo.webm',
+      mp4Src: '/images/aura-one-demo.mp4',
+      posterSrc: '/images/aura-one-desktop.webp',
       staticSrc: '/images/aura-one-desktop.webp',
       fullSrc: '/images/aura-one-desktop.webp',
       width: 640,
@@ -203,7 +176,7 @@ export const PROJECTS: readonly ProjectItem[] = [
   },
   {
     id: 'cloud-nine',
-    index: '03',
+    index: '02',
     category: 'Personal',
     role: 'Front-End',
     domain: 'Live Site',
@@ -231,6 +204,11 @@ export const PROJECTS: readonly ProjectItem[] = [
       href: 'https://cloud-nine-milk-tea.vercel.app',
       external: true,
     },
+    sourceLink: {
+      label: 'Source code',
+      href: 'https://github.com/poliku0902/cloud-nine-milk-tea',
+      external: true,
+    },
     media: {
       kind: 'browser-picture',
       src: '/images/cloud-nine-hero.png',
@@ -242,6 +220,48 @@ export const PROJECTS: readonly ProjectItem[] = [
       alt: "Cloud Nine Milk Tea editorial landing page — 'Whole-leaf tea, steeped slow & shaken to order.' beside a framed matcha pour photograph.",
       caption: 'Cloud Nine Milk Tea — Minimalist front-end landing page',
       browserUrl: 'cloud-nine-milk-tea.vercel.app',
+      zoomable: true,
+    },
+  },
+  {
+    id: 'agrisense',
+    index: '03',
+    category: 'Capstone',
+    role: 'Sole Android Dev · Team of 5',
+    domain: 'Android · ML',
+    title: 'AgriSense',
+    subtitle: 'Offline Leaf-Disease Detection',
+    description:
+      'Final-year BSIT capstone for farmers in Candaba, Pampanga: an offline Android app that photographs a sweet potato leaf and classifies five diseases — including SPVD (camote kulot) — with an on-device TensorFlow Lite CNN. As the sole Android developer on a five-person team, I built the mobile app end-to-end.',
+    highlights: [
+      {
+        lead: 'Sole Android developer — built the app end-to-end.',
+        body: 'Implemented the complete Java/Android codebase including UI screens, camera/gallery scan flow, on-device TensorFlow Lite integration, Room database, and WorkManager sync.',
+      },
+      {
+        lead: 'Fully offline by design.',
+        body: 'The TFLite model pipeline, disease reference guide, and scan history all ship inside the APK so field work never depends on signal.',
+      },
+      {
+        lead: 'Queued field reporting via WorkManager.',
+        body: 'Unrecognised leaves queue an email report to the Agriculture Office and dispatch automatically once back online, verified on physical Android hardware.',
+      },
+    ],
+    stack: ['Java', 'Android', 'TensorFlow Lite', 'Room', 'WorkManager'],
+    primaryLink: {
+      label: 'Ask me about it',
+      href: 'mailto:ppoliku11@gmail.com?subject=AgriSense%20capstone',
+      external: false,
+    },
+    note: 'Code private · demo on request',
+    media: {
+      kind: 'phone',
+      src: '/images/agrisense-app.jpg',
+      fullSrc: '/images/agrisense-app.jpg',
+      width: 720,
+      height: 1244,
+      alt: "AgriSense Android app home screen showing a sweet potato harvest hero and the offline 'Scan a Leaf' card.",
+      caption: 'AgriSense — Offline Android home screen',
       zoomable: true,
     },
   },
@@ -258,7 +278,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     highlights: [
       {
         lead: 'Ten screens, one system.',
-        body: 'Login, register, home, menu, cart, orders, transactions, profile, and settings — all driven by shared colour, type, and spacing tokens.',
+        body: 'Onboarding, login, register, home, menu, cart, orders, transactions, profile, and settings — all driven by shared colour, type, and spacing tokens.',
       },
       {
         lead: 'Built for engineering handoff.',
@@ -286,63 +306,77 @@ export const PROJECTS: readonly ProjectItem[] = [
 
 export const SKILL_GROUPS: readonly SkillGroup[] = [
   {
-    id: 'frontend',
-    title: 'Front-End',
+    id: 'shipped',
+    title: 'Shipped in Live & Public Repos',
     description:
-      'Turning Figma layouts into crisp, responsive interfaces — proven on live sites, not just classroom exercises.',
-    items: ['HTML5', 'CSS3', 'TypeScript', 'JavaScript', 'React', 'Tailwind CSS', 'Three.js', 'Vercel'],
+      'The core frontend stack powering my live Vercel deployments and public GitHub repositories — strictly typed, accessible, and built with modern tooling.',
+    items: [
+      'React',
+      'TypeScript',
+      'Vite',
+      'Tailwind CSS',
+      'Three.js',
+      'Zustand',
+      'Motion',
+      'Git / GitHub',
+      'Vercel',
+      'Figma',
+    ],
   },
   {
-    id: 'backend',
-    title: 'Back-End & Data',
+    id: 'foundation',
+    title: 'Capstone & Academic Foundation',
     description:
-      'Server-side fundamentals and on-device persistence — including the offline storage and ML inference layer in my capstone.',
-    items: ['PHP', 'MySQL', 'Python', 'Java', 'Android', 'Room / SQLite', 'TensorFlow Lite'],
-  },
-  {
-    id: 'foundations',
-    title: 'IT Foundations',
-    description:
-      'Core systems knowledge from the IT curriculum paired with the day-to-day tooling needed on a real team.',
-    items: ['Git / GitHub', 'Figma', 'Networking', 'Hardware', 'Troubleshooting', 'Documentation'],
+      'On-device Android & ML engineering from my BSIT capstone paired with back-end and IT fundamentals from university coursework.',
+    items: [
+      'Java',
+      'Android',
+      'TensorFlow Lite',
+      'Room / SQLite',
+      'PHP',
+      'MySQL',
+      'Python',
+      'Networking & Troubleshooting',
+    ],
   },
 ] as const;
 
 export const PROCESS_STEPS: readonly ProcessStep[] = [
   {
     num: '01',
-    title: 'Scope it',
+    title: 'Clarify the goal',
     description:
-      "We agree on what's in and what's out before writing a line of code. Clear deliverables, zero surprises.",
+      'Align on user flows, edge cases, and acceptance criteria before writing code so tasks stay clear and predictable.',
   },
   {
     num: '02',
-    title: 'Build it',
+    title: 'Build typed & accessible',
     description:
-      'Semantic markup, structured styles, and focused tooling that earns its place — fast, accessible, and easy to maintain.',
+      'Semantic HTML, strict TypeScript, responsive styles, and keyboard-first accessibility — maintainable code teammates can read easily.',
   },
   {
     num: '03',
-    title: 'Show it early',
+    title: 'Verify early & often',
     description:
-      'You get a live preview URL to click through while work is in progress rather than one big reveal at the end.',
+      'Share live preview builds and test desktop/mobile layouts, dark/light contrast, and core interactions before requesting review.',
   },
   {
     num: '04',
-    title: 'Hand it over',
+    title: 'Document & ship cleanly',
     description:
-      'Clean repository, a deployment you control, and a concise walkthrough — code you own with no lock-in.',
+      'Focused commits, concise READMEs, and clean pull requests so reviewers and teammates can pick up the work without friction.',
   },
 ] as const;
 
 export const QUICK_FACTS: readonly QuickFact[] = [
-  { label: 'Status', value: 'Open to OJT / internship', highlight: true },
+  { label: 'Status', value: 'Open for 600-hour OJT / internship', highlight: true },
+  { label: 'Target role', value: 'Frontend / Web Developer OJT' },
   {
     label: 'Education',
     value: 'BS Information Technology — Don Honorio Ventura State University (Candaba)',
   },
   { label: 'Year', value: '4th year · Graduating' },
   { label: 'Based in', value: 'Candaba, Pampanga, Philippines · GMT+8' },
-  { label: 'Availability', value: '2–4 hrs/day alongside studies' },
+  { label: 'Availability', value: 'Full-time (600 hrs) · Remote, hybrid, or on-site' },
   { label: 'Languages', value: 'English · Filipino' },
 ] as const;
